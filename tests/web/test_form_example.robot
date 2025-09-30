@@ -1,17 +1,30 @@
 *** Settings ***
 Documentation    Test form interaction dengan Chromium
 Library          SeleniumLibrary
+Suite Setup      Setup Chrome Options
 Suite Teardown   Close All Browsers
 
 *** Variables ***
 ${BROWSER}          chrome
 ${DEMO_URL}         https://www.seleniumeasy.com/test/basic-first-form-demo.html
+${CHROME_OPTIONS}   ${NONE}
+
+*** Keywords ***
+Setup Chrome Options
+    ${options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver
+    Call Method    ${options}    add_argument    --no-sandbox
+    Call Method    ${options}    add_argument    --disable-dev-shm-usage
+    Set Suite Variable    ${CHROME_OPTIONS}    ${options}
+
+Open Chrome Browser
+    [Arguments]    ${url}
+    Open Browser    ${url}    ${BROWSER}    options=${CHROME_OPTIONS}
 
 *** Test Cases ***
 TC001 - Test Simple Form
     [Documentation]    Test input text sederhana
     [Tags]    form    web
-    Open Browser    ${DEMO_URL}    ${BROWSER}
+    Open Chrome Browser    ${DEMO_URL}
     Maximize Browser Window
     
     # Input single field
@@ -29,7 +42,7 @@ TC001 - Test Simple Form
 TC002 - Test Two Input Fields
     [Documentation]    Test form dengan dua input
     [Tags]    form    web
-    Open Browser    ${DEMO_URL}    ${BROWSER}
+    Open Chrome Browser    ${DEMO_URL}
     Maximize Browser Window
     
     # Scroll ke section
