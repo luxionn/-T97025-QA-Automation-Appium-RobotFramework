@@ -62,8 +62,10 @@ if command -v appium &> /dev/null; then
     
     # Check drivers
     echo "   Checking Appium drivers..."
-    if appium driver list 2>/dev/null | grep -q "uiautomator2.*installed"; then
-        echo "   ✅ UiAutomator2 driver installed"
+    DRIVER_OUTPUT=$(appium driver list 2>&1)
+    if echo "$DRIVER_OUTPUT" | grep -q "uiautomator2.*\[installed"; then
+        DRIVER_VERSION=$(echo "$DRIVER_OUTPUT" | grep "uiautomator2" | awk -F'@' '{print $2}' | awk '{print $1}')
+        echo "   ✅ UiAutomator2 driver installed (v${DRIVER_VERSION})"
     else
         echo "   ⚠️  UiAutomator2 driver not installed"
         echo "      Install: appium driver install uiautomator2"
