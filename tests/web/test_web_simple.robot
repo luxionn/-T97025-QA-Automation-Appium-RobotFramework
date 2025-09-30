@@ -1,25 +1,11 @@
 *** Settings ***
 Documentation    Simple web test using Chrome/Chromium browser
-Library          SeleniumLibrary
-Suite Setup      Setup Chrome Options
+Resource         ../../resources/chrome_setup.robot
 Suite Teardown   Close All Browsers
 
 *** Variables ***
-${BROWSER}          chrome
 ${URL}              https://www.google.com
 ${SEARCH_TERM}      Robot Framework
-${CHROME_OPTIONS}   ${NONE}
-
-*** Keywords ***
-Setup Chrome Options
-    ${options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver
-    Call Method    ${options}    add_argument    --no-sandbox
-    Call Method    ${options}    add_argument    --disable-dev-shm-usage
-    Set Suite Variable    ${CHROME_OPTIONS}    ${options}
-
-Open Chrome Browser
-    [Arguments]    ${url}
-    Open Browser    ${url}    ${BROWSER}    options=${CHROME_OPTIONS}
 
 *** Test Cases ***
 TC001 - Open Google Homepage
