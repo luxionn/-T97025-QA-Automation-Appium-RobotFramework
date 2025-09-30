@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Test results
+results/
+reports/
+screenshots/
+log.html
+output.xml
+report.html
+*.log
+*.png
+*.jpg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Documentation (optional, uncomment if you don't want to include)
+# *.md
+
+# Node modules
+node_modules/
+npm-debug.log
+
+# OS
+Thumbs.db
+.DS_Store
