@@ -15,19 +15,46 @@ Proyek ini adalah framework otomasi pengujian untuk aplikasi mobile menggunakan 
 
 ## 🛠️ Teknologi yang Digunakan
 
+### Core Framework & Runtime
 | Teknologi | Versi | Deskripsi |
 |-----------|-------|-----------|
+| **Python** | 3.12.3 | Bahasa pemrograman untuk menjalankan framework |
 | **Robot Framework** | 6.1.1 | Framework untuk menulis dan menjalankan test automation |
+| **Node.js** | 22.20.0 | Runtime untuk Appium Server |
+| **npm** | 11.6.1 | Package manager untuk Node.js |
+
+### Mobile Testing (Appium)
+| Teknologi | Versi | Deskripsi |
+|-----------|-------|-----------|
 | **Appium Server** | 3.0.2 | Server untuk otomasi aplikasi mobile (Android & iOS) |
 | **Appium Python Client** | 2.11.1 | Python client untuk berkomunikasi dengan Appium Server |
 | **AppiumLibrary** | 2.0.0 | Library Robot Framework untuk integrasi dengan Appium |
+| **UiAutomator2 Driver** | 5.0.3 | Automation driver untuk Android |
+| **Espresso Driver** | 5.0.3 | Alternative Android automation driver |
+| **XCUITest Driver** | - | Automation driver untuk iOS (macOS only) |
+
+### Web Testing
+| Teknologi | Versi | Deskripsi |
+|-----------|-------|-----------|
 | **SeleniumLibrary** | 6.1.3 | Library Robot Framework untuk web testing |
-| **Python** | 3.12.3 | Bahasa pemrograman untuk menjalankan framework |
-| **Node.js** | 22.20.0 | Runtime untuk Appium Server |
-| **UiAutomator2** | 5.0.3 | Automation driver untuk Android |
-| **XCUITest** | - | Automation driver untuk iOS (macOS only) |
+| **Selenium** | 4.35.0 | Web automation framework |
 | **Chrome** | 140.0.7339.207 | Browser untuk web testing |
 | **webdriver-manager** | 4.0.2 | Auto-manage ChromeDriver untuk web testing |
+
+### Additional Libraries
+| Teknologi | Versi | Deskripsi |
+|-----------|-------|-----------|
+| **robotframework-pabot** | 2.16.0 | Parallel test execution untuk Robot Framework |
+| **robotframework-requests** | 0.9.5 | HTTP/REST API testing library |
+| **pytest** | 7.4.0 | Python testing framework |
+| **Pillow** | 10.0.0 | Python imaging library untuk screenshot |
+
+### Development Tools
+| Teknologi | Versi | Deskripsi |
+|-----------|-------|-----------|
+| **Git** | 2.43.0 | Version control system |
+| **Java (OpenJDK)** | 17.0.16 | Required untuk Android SDK |
+| **Android SDK** | Latest | Android development kit (ANDROID_HOME configured) |
 
 ---
 
