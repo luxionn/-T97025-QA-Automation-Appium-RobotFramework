@@ -41,10 +41,12 @@ TC002 - Test Echo Box Feature
     
     # Click Save button
     Click Element    accessibility_id=messageSaveBtn
-    Sleep    2s
+    Sleep    3s
     
-    # Verify saved message (check if element exists, don't verify exact text)
-    Wait Until Element Is Visible    accessibility_id=savedMessage    10s
+    # Verify saved message appears (using ID locator)
+    Wait Until Element Is Visible    id=savedMessage    10s
+    ${saved_text}=    Get Text    id=savedMessage
+    Should Be Equal    ${saved_text}    Hello from Robot Framework!
     Capture Page Screenshot    tc002_echo_box.png
     
     # Go back to main screen
