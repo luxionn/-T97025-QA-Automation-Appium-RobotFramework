@@ -7,6 +7,21 @@ echo "=========================================="
 echo "QA Automation Framework - Test Runner"
 echo "=========================================="
 
+# Check and activate virtual environment
+if [ -d ".venv" ]; then
+    if [ -z "$VIRTUAL_ENV" ]; then
+        echo "🔄 Activating virtual environment..."
+        source .venv/bin/activate
+        echo "✅ Virtual environment activated"
+    else
+        echo "✅ Virtual environment already active"
+    fi
+else
+    echo "⚠️  Virtual environment not found!"
+    echo "   Run: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt"
+    exit 1
+fi
+
 # Check if Appium server is running
 check_appium() {
     if ! curl -s http://localhost:4723/status > /dev/null 2>&1; then
