@@ -18,11 +18,16 @@ Proyek ini adalah framework otomasi pengujian untuk aplikasi mobile menggunakan 
 | Teknologi | Versi | Deskripsi |
 |-----------|-------|-----------|
 | **Robot Framework** | 6.1.1 | Framework untuk menulis dan menjalankan test automation |
-| **Appium** | 2.11.1 | Tool untuk otomasi aplikasi mobile (Android & iOS) |
+| **Appium Server** | 3.0.2 | Server untuk otomasi aplikasi mobile (Android & iOS) |
+| **Appium Python Client** | 2.11.1 | Python client untuk berkomunikasi dengan Appium Server |
 | **AppiumLibrary** | 2.0.0 | Library Robot Framework untuk integrasi dengan Appium |
-| **Python** | 3.8+ | Bahasa pemrograman untuk menjalankan framework |
-| **UiAutomator2** | - | Automation driver untuk Android |
-| **XCUITest** | - | Automation driver untuk iOS |
+| **SeleniumLibrary** | 6.1.3 | Library Robot Framework untuk web testing |
+| **Python** | 3.12.3 | Bahasa pemrograman untuk menjalankan framework |
+| **Node.js** | 22.20.0 | Runtime untuk Appium Server |
+| **UiAutomator2** | 5.0.3 | Automation driver untuk Android |
+| **XCUITest** | - | Automation driver untuk iOS (macOS only) |
+| **Chrome** | 140.0.7339.207 | Browser untuk web testing |
+| **webdriver-manager** | 4.0.2 | Auto-manage ChromeDriver untuk web testing |
 
 ---
 
