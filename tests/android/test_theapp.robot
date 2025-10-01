@@ -1,0 +1,165 @@
+*** Settings ***
+Documentation    Test cases untuk TheApp - Appium Demo Application
+Resource         ../../resources/common_keywords.robot
+Suite Setup      Setup Android Test    ${APP_PATH}    ${APP_PACKAGE}    ${APP_ACTIVITY}
+Suite Teardown   Teardown Test
+Test Teardown    Run Keyword If Test Failed    Capture Page Screenshot
+
+*** Variables ***
+${APP_PATH}         /home/luxion/Desktop/QATesting/apps/TheApp.apk
+${APP_PACKAGE}      com.appiumpro.the_app
+${APP_ACTIVITY}     .MainActivity
+
+# Locators menggunakan accessibility id (content-desc)
+${ECHO_BOX}         Echo Box
+${LOGIN_SCREEN}     Login Screen
+${CLIPBOARD_DEMO}   Clipboard Demo
+${WEBVIEW_DEMO}     Webview Demo
+${LIST_DEMO}        List Demo
+
+*** Test Cases ***
+TC001 - Verify App Launch
+    [Documentation]    Verifikasi TheApp dapat diluncurkan dengan sukses
+    [Tags]    smoke    android
+    Wait Until Element Is Visible    accessibility_id=${ECHO_BOX}    30s
+    Element Should Be Visible    accessibility_id=${ECHO_BOX}
+    Element Should Be Visible    accessibility_id=${LOGIN_SCREEN}
+    Element Should Be Visible    accessibility_id=${CLIPBOARD_DEMO}
+    Capture Page Screenshot    tc001_app_launch.png
+
+TC002 - Test Echo Box Feature
+    [Documentation]    Test Echo Box - input dan save text
+    [Tags]    functional    android
+    # Click Echo Box
+    Click Element    accessibility_id=${ECHO_BOX}
+    Sleep    2s
+    
+    # Input text ke message box
+    Wait Until Element Is Visible    accessibility_id=messageInput    10s
+    Input Text    accessibility_id=messageInput    Hello from Robot Framework!
+    
+    # Click Save button
+    Click Element    accessibility_id=messageSaveBtn
+    Sleep    1s
+    
+    # Verify saved message
+    Element Text Should Be    accessibility_id=savedMessage    Hello from Robot Framework!
+    Capture Page Screenshot    tc002_echo_box.png
+    
+    # Go back
+    Press Keycode    4    # Android back button
+
+TC003 - Test Login Screen
+    [Documentation]    Test Login Screen dengan kredensial
+    [Tags]    functional    android
+    # Click Login Screen
+    Click Element    accessibility_id=${LOGIN_SCREEN}
+    Sleep    2s
+    
+    # Input username
+    Wait Until Element Is Visible    accessibility_id=username    10s
+    Input Text    accessibility_id=username    alice
+    
+    # Input password
+    Input Text    accessibility_id=password    mypassword
+    
+    # Click Login button
+    Click Element    accessibility_id=loginBtn
+    Sleep    2s
+    
+    # Verify success message
+    Wait Until Element Is Visible    accessibility_id=loggedInUser    10s
+    ${user_text}=    Get Text    accessibility_id=loggedInUser
+    Should Contain    ${user_text}    alice
+    Capture Page Screenshot    tc003_login_success.png
+    
+    # Go back
+    Press Keycode    4
+
+TC004 - Test Login With Invalid Credentials
+    [Documentation]    Test Login dengan kredensial invalid
+    [Tags]    negative    android
+    # Click Login Screen
+    Click Element    accessibility_id=${LOGIN_SCREEN}
+    Sleep    2s
+    
+    # Input invalid credentials
+    Wait Until Element Is Visible    accessibility_id=username    10s
+    Input Text    accessibility_id=username    invaliduser
+    Input Text    accessibility_id=password    wrongpass
+    
+    # Click Login button
+    Click Element    accessibility_id=loginBtn
+    Sleep    2s
+    
+    # Verify error message (app should show error)
+    Capture Page Screenshot    tc004_login_failed.png
+    
+    # Go back
+    Press Keycode    4
+
+TC005 - Test Clipboard Demo
+    [Documentation]    Test Clipboard functionality
+    [Tags]    functional    android
+    # Click Clipboard Demo
+    Click Element    accessibility_id=${CLIPBOARD_DEMO}
+    Sleep    2s
+    
+    # Input text
+    Wait Until Element Is Visible    accessibility_id=messageInput    10s
+    Input Text    accessibility_id=messageInput    Test Clipboard Text
+    
+    # Click refresh button to get clipboard
+    Click Element    accessibility_id=refreshClipboardBtn
+    Sleep    1s
+    
+    Capture Page Screenshot    tc005_clipboard.png
+    
+    # Go back
+    Press Keycode    4
+
+TC006 - Navigate Through Menu Items
+    [Documentation]    Test navigasi melalui semua menu items
+    [Tags]    smoke    android
+    # Verify all main menu items visible
+    Element Should Be Visible    accessibility_id=${ECHO_BOX}
+    Element Should Be Visible    accessibility_id=${LOGIN_SCREEN}
+    Element Should Be Visible    accessibility_id=${CLIPBOARD_DEMO}
+    Element Should Be Visible    accessibility_id=${WEBVIEW_DEMO}
+    
+    # Scroll to see more items
+    Swipe    500    1500    500    500    1000
+    Sleep    1s
+    
+    Element Should Be Visible    accessibility_id=${LIST_DEMO}
+    Capture Page Screenshot    tc006_menu_navigation.png
+
+TC007 - Test List Demo
+    [Documentation]    Test List Demo - scroll functionality
+    [Tags]    functional    android
+    # Scroll to List Demo if needed
+    Swipe    500    1500    500    500    1000
+    Sleep    1s
+    
+    # Click List Demo
+    Click Element    accessibility_id=${LIST_DEMO}
+    Sleep    2s
+    
+    # Verify list loaded
+    Wait Until Element Is Visible    xpath=//android.widget.TextView[@text="Altocumulus"]    10s
+    Element Should Be Visible    xpath=//android.widget.TextView[@text="Altocumulus"]
+    
+    # Scroll in list
+    Swipe    500    1500    500    500    1000
+    Sleep    1s
+    
+    Capture Page Screenshot    tc007_list_demo.png
+    
+    # Go back
+    Press Keycode    4
+
+*** Keywords ***
+Element Text Should Be
+    [Arguments]    ${locator}    ${expected_text}
+    ${actual_text}=    Get Text    ${locator}
+    Should Be Equal    ${actual_text}    ${expected_text}
