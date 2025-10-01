@@ -3,6 +3,7 @@ Documentation    Test cases untuk TheApp - Appium Demo Application
 Resource         ../../resources/common_keywords.robot
 Suite Setup      Setup Android Test    ${APP_PATH}    ${APP_PACKAGE}    ${APP_ACTIVITY}
 Suite Teardown   Teardown Test
+Test Setup       Go To Main Screen
 Test Teardown    Run Keyword If Test Failed    Capture Page Screenshot
 
 *** Variables ***
@@ -159,6 +160,16 @@ TC007 - Test List Demo
     Press Keycode    4
 
 *** Keywords ***
+Go To Main Screen
+    [Documentation]    Ensure we are on main screen before each test
+    # Press back button multiple times to ensure we're at main screen
+    Run Keyword And Ignore Error    Press Keycode    4
+    Run Keyword And Ignore Error    Press Keycode    4
+    Run Keyword And Ignore Error    Press Keycode    4
+    Sleep    1s
+    # Verify we're on main screen
+    Wait Until Element Is Visible    accessibility_id=${ECHO_BOX}    10s
+
 Element Text Should Be
     [Arguments]    ${locator}    ${expected_text}
     ${actual_text}=    Get Text    ${locator}
