@@ -43,9 +43,10 @@ TC002 - Test Echo Box Feature
     Click Element    accessibility_id=messageSaveBtn
     Sleep    3s
     
-    # Verify saved message appears (using ID locator)
-    Wait Until Element Is Visible    id=savedMessage    10s
-    ${saved_text}=    Get Text    id=savedMessage
+    # Verify saved message appears (using XPath with resource-id)
+    Wait Until Page Contains    Here's what you said before:    10s
+    Wait Until Element Is Visible    xpath=//*[@resource-id="savedMessage"]    10s
+    ${saved_text}=    Get Text    xpath=//*[@resource-id="savedMessage"]
     Should Be Equal    ${saved_text}    Hello from Robot Framework!
     Capture Page Screenshot    tc002_echo_box.png
     
