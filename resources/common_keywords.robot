@@ -13,15 +13,17 @@ ${IOS_APP}       ${CURDIR}/../config/ios_config.json
 Setup Android Test
     [Documentation]    Initialize Appium connection untuk Android
     [Arguments]    ${app_path}    ${package}    ${activity}
-    Open Application    http://localhost:4723/wd/hub
+    Open Application    http://localhost:4723
     ...    platformName=Android
-    ...    platformVersion=13.0
-    ...    deviceName=Android Emulator
+    ...    platformVersion=13
+    ...    deviceName=Android Device
     ...    automationName=UiAutomator2
     ...    app=${app_path}
     ...    appPackage=${package}
     ...    appActivity=${activity}
-    ...    autoGrantPermissions=true
+    ...    autoGrantPermissions=${True}
+    ...    noReset=${False}
+    ...    newCommandTimeout=300
     Set Appium Timeout    ${TIMEOUT}
 
 Setup iOS Test

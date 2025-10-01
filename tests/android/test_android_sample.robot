@@ -6,8 +6,8 @@ Suite Teardown   Teardown Test
 Test Teardown    Take Screenshot On Failure
 
 *** Variables ***
-${APP_PATH}         /path/to/your/android/app.apk
-${APP_PACKAGE}      com.example.app
+${APP_PATH}         /home/luxion/Desktop/QATesting/apps/TheApp.apk
+${APP_PACKAGE}      com.appiumpro.the_app
 ${APP_ACTIVITY}     .MainActivity
 
 # Locators - Update dengan locator aplikasi Anda
