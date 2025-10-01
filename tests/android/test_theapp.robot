@@ -70,16 +70,18 @@ TC003 - Test Login Screen
     
     # Click Login button
     Click Element    accessibility_id=loginBtn
-    Sleep    2s
+    Sleep    3s
     
-    # Verify success message
-    Wait Until Element Is Visible    accessibility_id=loggedInUser    10s
-    ${user_text}=    Get Text    accessibility_id=loggedInUser
-    Should Contain    ${user_text}    alice
+    # Verify success - check for "Secret Area" title and logged in message
+    Wait Until Page Contains    Secret Area    10s
+    Wait Until Page Contains    You are logged in as alice    10s
+    Page Should Contain Text    Secret Area
+    Page Should Contain Text    alice
     Capture Page Screenshot    tc003_login_success.png
     
     # Go back
     Press Keycode    4
+    Sleep    1s
 
 TC004 - Test Login With Invalid Credentials
     [Documentation]    Test Login dengan kredensial invalid
