@@ -79,7 +79,9 @@ TC003 - Test Login Screen
     Page Should Contain Text    alice
     Capture Page Screenshot    tc003_login_success.png
     
-    # Go back
+    # Go back to main screen (need 2x back: Secret Area -> Login Screen -> Main)
+    Press Keycode    4
+    Sleep    1s
     Press Keycode    4
     Sleep    1s
 
@@ -97,13 +99,15 @@ TC004 - Test Login With Invalid Credentials
     
     # Click Login button
     Click Element    accessibility_id=loginBtn
-    Sleep    2s
+    Sleep    3s
     
-    # Verify error message (app should show error)
+    # Verify we're still on login screen (not in Secret Area)
+    Page Should Not Contain Text    Secret Area
     Capture Page Screenshot    tc004_login_failed.png
     
-    # Go back
+    # Go back to main screen
     Press Keycode    4
+    Sleep    1s
 
 TC005 - Test Clipboard Demo
     [Documentation]    Test Clipboard functionality
@@ -118,12 +122,13 @@ TC005 - Test Clipboard Demo
     
     # Click refresh button to get clipboard
     Click Element    accessibility_id=refreshClipboardBtn
-    Sleep    1s
+    Sleep    2s
     
     Capture Page Screenshot    tc005_clipboard.png
     
-    # Go back
+    # Go back to main screen
     Press Keycode    4
+    Sleep    1s
 
 TC006 - Navigate Through Menu Items
     [Documentation]    Test navigasi melalui semua menu items
@@ -162,8 +167,9 @@ TC007 - Test List Demo
     
     Capture Page Screenshot    tc007_list_demo.png
     
-    # Go back
+    # Go back to main screen
     Press Keycode    4
+    Sleep    1s
 
 *** Keywords ***
 Ensure Main Screen
