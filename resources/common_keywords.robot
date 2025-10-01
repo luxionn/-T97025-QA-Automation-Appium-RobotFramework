@@ -15,7 +15,6 @@ Setup Android Test
     [Arguments]    ${app_path}    ${package}    ${activity}
     Open Application    http://localhost:4723
     ...    platformName=Android
-    ...    platformVersion=13
     ...    deviceName=Android Device
     ...    automationName=UiAutomator2
     ...    app=${app_path}
